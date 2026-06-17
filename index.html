@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pro Video Recorder with Floating Promptext</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="app-header">
+      <div>
+        <h1>Pro Video Recorder</h1>
+        <p>Record video mirror dengan floating promptext yang tidak ikut terekam</p>
+      </div>
+
+      <div class="status-box">
+        <span id="recordStatus" class="status ready">Ready</span>
+        <span id="recordTimer">00:00</span>
+      </div>
+    </header>
+
+    <main class="main-layout">
+
+      <section class="video-section">
+
+        <div class="video-wrapper" id="videoWrapper">
+          <video id="cameraPreview" autoplay muted playsinline></video>
+
+          <div id="prompterBox" class="prompter-box">
+            <div id="prompterText" class="prompter-text">
+              Teks prompt akan muncul di sini...
+            </div>
+          </div>
+        </div>
+
+        <div class="recorder-controls">
+          <button id="startCameraBtn" class="btn blue">Start Camera</button>
+          <button id="focusModeBtn" class="btn orange">Mode HP</button>
+          <button id="startRecordBtn" class="btn red" disabled>Start Record</button>
+
+          <button id="pauseRecordBtn" class="btn dark" disabled>Pause</button>
+          <button id="stopRecordBtn" class="btn gray" disabled>Stop</button>
+          <a id="downloadBtn" class="btn green disabled" download="hasil-recording.webm">Download</a>
+
+          <button id="playPromptMobileBtn" class="btn green">Play Text</button>
+          <button id="pausePromptMobileBtn" class="btn dark">Pause Text</button>
+          <button id="resetPromptMobileBtn" class="btn gray">Reset Text</button>
+
+          <button id="openVideoBtn" class="btn blue" disabled>Simpan/Share</button>
+        </div>
+
+        <div class="device-panel">
+          <div class="form-group">
+            <label for="cameraSelect">Pilih Kamera</label>
+            <select id="cameraSelect"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="micSelect">Pilih Microphone</label>
+            <select id="micSelect"></select>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <h2>Preview Hasil Rekaman</h2>
+          <video id="recordedVideo" controls playsinline></video>
+          <p class="small-note">
+            Hasil video dibuat mirror. Promptext hanya tampil di layar dan tidak ikut masuk ke rekaman.
+          </p>
+        </div>
+
+      </section>
+
+      <aside class="settings-panel">
+
+        <h2>Pengaturan Promptext</h2>
+
+        <div class="form-group">
+          <label for="promptInput">Isi Teks Prompt</label>
+          <textarea id="promptInput" rows="8" placeholder="Tulis teks presentasi kamu di sini..."></textarea>
+        </div>
+
+        <div class="prompt-buttons">
+          <button id="applyPromptBtn" class="btn blue">Terapkan Teks</button>
+          <button id="togglePromptBtn" class="btn dark">Hide Prompt</button>
+        </div>
+
+        <div class="prompt-buttons">
+          <button id="playPromptBtn" class="btn green">Play</button>
+          <button id="pausePromptBtn" class="btn dark">Pause</button>
+          <button id="resetPromptBtn" class="btn gray">Reset</button>
+        </div>
+
+        <div class="form-group">
+          <label for="directionSelect">Arah Gerak Teks</label>
+          <select id="directionSelect">
+            <option value="up">Bawah ke Atas</option>
+            <option value="down">Atas ke Bawah</option>
+            <option value="left">Kanan ke Kiri</option>
+            <option value="right">Kiri ke Kanan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="speedRange">Kecepatan Teks: <span id="speedValue">20</span></label>
+          <input type="range" id="speedRange" min="1" max="220" value="20" />
+        </div>
+
+        <div class="form-group">
+          <label for="fontSizeRange">Ukuran Teks: <span id="fontSizeValue">18</span>px</label>
+          <input type="range" id="fontSizeRange" min="8" max="90" value="18" />
+        </div>
+
+        <div class="form-group">
+          <label for="paddingRange">Margin Dalam Prompt: <span id="paddingValue">24</span>px</label>
+          <input type="range" id="paddingRange" min="4" max="80" value="24" />
+        </div>
+
+        <div class="form-group">
+          <label for="boxWidthRange">Lebar Kotak Prompt: <span id="boxWidthValue">560</span>px</label>
+          <input type="range" id="boxWidthRange" min="260" max="1000" value="560" />
+        </div>
+
+        <div class="form-group">
+          <label for="boxHeightRange">Tinggi Kotak Prompt: <span id="boxHeightValue">220</span>px</label>
+          <input type="range" id="boxHeightRange" min="120" max="600" value="220" />
+        </div>
+
+        <div class="form-group">
+          <label for="opacityRange">Transparansi Background: <span id="opacityValue">70</span>%</label>
+          <input type="range" id="opacityRange" min="10" max="95" value="70" />
+        </div>
+
+        <div class="color-row">
+          <div class="form-group">
+            <label for="textColorInput">Warna Teks</label>
+            <input type="color" id="textColorInput" value="#ffffff" />
+          </div>
+
+          <div class="form-group">
+            <label for="bgColorInput">Warna Background</label>
+            <input type="color" id="bgColorInput" value="#000000" />
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Catatan:</strong>
+          Video direkam dari canvas mirror kamera + audio microphone. Promptext tidak ikut terekam.
+        </div>
+
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

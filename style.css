@@ -1,0 +1,542 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0f1117;
+  color: #f5f5f5;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+
+.app-header p {
+  color: #b8bcc8;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.status-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #191c24;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 1px solid #2b2f3a;
+}
+
+.status {
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.status.ready {
+  background: #1f6feb;
+}
+
+.status.recording {
+  background: #e63946;
+}
+
+.status.paused {
+  background: #f4a261;
+  color: #111;
+}
+
+.status.stopped {
+  background: #6c757d;
+}
+
+#recordTimer {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.video-section {
+  min-width: 0;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #2b2f3a;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+#cameraPreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  transform: scaleX(-1);
+}
+
+.prompter-box {
+  position: absolute;
+  top: 70px;
+  left: 70px;
+  width: 560px;
+  height: 220px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: move;
+  z-index: 10;
+  user-select: text;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+.prompter-text {
+  position: relative;
+  width: 100%;
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.45;
+  padding: 24px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  will-change: transform;
+}
+
+.recorder-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  background: #191c24;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid #2b2f3a;
+}
+
+.btn {
+  border: none;
+  outline: none;
+  text-decoration: none;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 13px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.btn:disabled,
+.btn.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.btn.red {
+  background: #e63946;
+}
+
+.btn.blue {
+  background: #1f6feb;
+}
+
+.btn.green {
+  background: #2a9d8f;
+}
+
+.btn.gray {
+  background: #6c757d;
+}
+
+.btn.dark {
+  background: #343a40;
+}
+
+.btn.orange {
+  background: #f4a261;
+  color: #111;
+}
+
+.device-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+  background: #191c24;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid #2b2f3a;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 14px;
+  color: #d7d9e0;
+  font-weight: bold;
+}
+
+select,
+textarea,
+input[type="range"],
+input[type="color"] {
+  width: 100%;
+}
+
+select,
+textarea {
+  background: #10131a;
+  color: #fff;
+  border: 1px solid #333847;
+  border-radius: 14px;
+  padding: 13px;
+  outline: none;
+  font-size: 15px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 160px;
+  line-height: 1.5;
+}
+
+input[type="range"] {
+  accent-color: #1f6feb;
+}
+
+input[type="color"] {
+  height: 44px;
+  padding: 4px;
+  background: #10131a;
+  border: 1px solid #333847;
+  border-radius: 12px;
+}
+
+.settings-panel {
+  background: #191c24;
+  border: 1px solid #2b2f3a;
+  border-radius: 20px;
+  padding: 18px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.settings-panel h2 {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.prompt-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.prompt-buttons .btn {
+  flex: 1;
+  padding: 10px 12px;
+}
+
+.color-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.info-box {
+  background: #10131a;
+  border: 1px solid #333847;
+  color: #cfd3dc;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 14px;
+  border-radius: 14px;
+  margin-top: 10px;
+}
+
+.result-box {
+  margin-top: 20px;
+  background: #191c24;
+  border: 1px solid #2b2f3a;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.result-box h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+#recordedVideo {
+  width: 100%;
+  max-height: 420px;
+  background: #000;
+  border-radius: 14px;
+  border: 1px solid #2b2f3a;
+}
+
+.small-note {
+  color: #b8bcc8;
+  font-size: 13px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-panel {
+    max-height: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .app {
+    padding: 16px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .app-header h1 {
+    font-size: 38px;
+  }
+
+  .app-header p {
+    font-size: 18px;
+  }
+
+  .status-box {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .status {
+    font-size: 18px;
+    padding: 12px 20px;
+  }
+
+  #recordTimer {
+    font-size: 26px;
+  }
+
+  .video-wrapper {
+    height: 54vh;
+    aspect-ratio: auto;
+  }
+
+  .prompter-box {
+    width: 86%;
+    height: 42%;
+    top: 18%;
+    left: 7%;
+  }
+
+  .prompter-text {
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .recorder-controls {
+    justify-content: center;
+  }
+
+  .btn {
+    font-size: 18px;
+    padding: 14px 18px;
+    min-height: 56px;
+  }
+
+  .device-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group label {
+    font-size: 18px;
+  }
+
+  select,
+  textarea {
+    font-size: 18px;
+    padding: 16px;
+  }
+}
+
+body.focus-mode {
+  overflow: hidden;
+  background: #000;
+}
+
+body.focus-mode .app {
+  padding: 0;
+  min-height: 100svh;
+}
+
+body.focus-mode .app-header,
+body.focus-mode .device-panel,
+body.focus-mode .settings-panel,
+body.focus-mode .result-box {
+  display: none;
+}
+
+body.focus-mode .main-layout {
+  display: block;
+}
+
+body.focus-mode .video-section {
+  width: 100vw;
+  height: 100svh;
+}
+
+body.focus-mode .video-wrapper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  border-radius: 0;
+  border: none;
+  z-index: 1;
+}
+
+body.focus-mode #cameraPreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.focus-mode .prompter-box {
+  position: fixed;
+  width: 90vw;
+  height: 54svh;
+  left: 5vw;
+  top: 8svh;
+  z-index: 5;
+  border-radius: 22px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: default;
+}
+
+body.focus-mode .prompter-text {
+  position: relative;
+  font-size: 18px;
+  line-height: 1.6;
+  padding: 24px;
+}
+
+body.focus-mode .recorder-controls {
+  position: fixed;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: 94vw;
+  max-height: 34svh;
+  overflow-y: auto;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: rgba(15, 17, 23, 0.72);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 10px;
+}
+
+body.focus-mode .recorder-controls .btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  font-size: 13px;
+  line-height: 1.2;
+  padding: 8px 6px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+body.focus-mode #focusModeBtn {
+  background: #f4a261;
+  color: #111;
+}
+
+@media (orientation: landscape) and (max-width: 950px) {
+  body.focus-mode .prompter-box {
+    width: 66vw;
+    height: 54svh;
+    left: 17vw;
+    top: 8svh;
+  }
+
+  body.focus-mode .prompter-text {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  body.focus-mode .recorder-controls {
+    width: 82vw;
+    bottom: 8px;
+    grid-template-columns: repeat(5, 1fr);
+    max-height: 30svh;
+  }
+
+  body.focus-mode .recorder-controls .btn {
+    min-height: 36px;
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+}
